@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            background-color: #343a40;
+            min-height: 100vh;
+        }
+
+        .sidebar .nav-link {
+            color: #adb5bd;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .sidebar .nav-link:hover {
+            color: white;
+            background-color: #495057;
+            padding-left: 20px;
+        }
+
+        .sidebar .nav-link.active {
+            color: white;
+            background-color: #495057;
+        }
+
+        .sidebar .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: calc(100% - 30px);
+            height: 3px;
+            background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+            border-radius: 3px;
+        }
+
+        .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            border-radius: 10px;
+            background-color: #e9ecef;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        .btn-buy {
+            width: 100%;
+            border-radius: 25px;
+            padding: 10px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: #0d6efd;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .main-content {
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #dee2e6;
+            width: 100%;
+        }
+
+        .user-info {
+            background-color: #495057;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .card-body {
+            background-color: #e9ecef;
+            border-radius: 10px;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #212529;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 p-0 sidebar">
+            <div class="p-3">
+                <h4 class="text-white mb-4">Меню</h4>
+                <a href="#" class="nav-link">Главная</a>
+                <a href="#" class="nav-link">Категории</a>
+                <a href="#" class="nav-link">Заказы</a>
+                <a href="#" class="nav-link">Контакты</a>
+                <div class="user-info">
+                    <strong>Пользователь:</strong><br>
+                    Кирилл Рыльский<br>
+                    <small class="text-light">kirill.rylskij@gmail.com</small>
+                    <hr class="my-2">
+                    <a href="#" class="text-danger" style="display: inline-block; padding: 5px 0;" onclick="alert('Вы вышли из системы'); return false;">Выход</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9 col-lg-10 main-content mt-5">
+            <div class="header-title">
+                <h1>Главная</h1>
+                <p class="lead text-muted">Вы находитесь на сайте, предназначенном для продажи товаров.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 mt-5">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title text-center mb-3">Товар 1</h3>
+                            <div class="text-center mb-3">
+                                <span class="price">100 Рублей</span>
+                            </div>
+                            <ul class="feature-list">
+                                <li>10 users included</li>
+                                <li>2 GB of storage</li>
+                                <li>Email support</li>
+                                <li>Help center access</li>
+                            </ul>
+                            <button class="btn btn-primary btn-buy" onclick="buyProduct('Товар 1', 100)">
+                                Купить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mt-5">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title text-center mb-3">Товар 2</h3>
+                            <div class="text-center mb-3">
+                                <span class="price">150 Рублей</span>
+                            </div>
+                            <ul class="feature-list">
+                                <li>15 users included</li>
+                                <li>5 GB of storage</li>
+                                <li>Email support</li>
+                                <li>Priority support</li>
+                            </ul>
+                            <button class="btn btn-primary btn-buy" onclick="buyProduct('Товар 2', 150)">
+                                Купить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mt-5">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title text-center mb-3">Товар 3</h3>
+                            <div class="text-center mb-3">
+                                <span class="price">200 Рублей</span>
+                            </div>
+                            <ul class="feature-list">
+                                <li>20 users included</li>
+                                <li>10 GB of storage</li>
+                                <li>Email support</li>
+                                <li>24/7 support</li>
+                            </ul>
+                            <button class="btn btn-primary btn-buy" onclick="buyProduct('Товар 3', 200)">
+                                Купить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function buyProduct(productName, price) {
+        alert(`Товар "${productName}" добавлен в корзину!\nСтоимость: ${price} рублей`);
+    }
+
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            document.querySelectorAll('.sidebar .nav-link').forEach(l => {
+                l.classList.remove('active');
+            });
+            this.classList.add('active');
+        });
+    });
+</script>
+
+<script src="css/bootstrap.min.css"></script>
+</body>
+</html>
