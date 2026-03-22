@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            background-color: #343a40;
+            min-height: 100vh;
+        }
+
+        .sidebar .nav-link {
+            color: #adb5bd;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .sidebar .nav-link:hover {
+            color: white;
+            background-color: #495057;
+            padding-left: 20px;
+        }
+
+        .sidebar .nav-link.active {
+            color: white;
+            background-color: #495057;
+        }
+
+        .sidebar .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: calc(100% - 30px);
+            height: 3px;
+            background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+            border-radius: 3px;
+        }
+
+        .catalog-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            border-radius: 10px;
+            background-color: #fff;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .catalog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-img-top {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 500;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .catalog-card .card-body {
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 12px;
+        }
+
+        .card-text {
+            color: #6c757d;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-view {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .btn-view:hover {
+            background-color: #0b5ed7;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-edit {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .btn-edit:hover {
+            background-color: #5c636a;
+            color: white;
+            text-decoration: none;
+        }
+
+        .card-footer {
+            background-color: transparent;
+            border-top: 1px solid #e9ecef;
+            padding: 12px 0 0 0;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .main-content {
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .page-title {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .page-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #6c757d;
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        .user-info {
+            background-color: #495057;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .btn-group {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 p-0 sidebar">
+            <div class="p-3">
+                <h4 class="text-white mb-4">Меню</h4>
+                <a href="#" class="nav-link">Главная</a>
+                <a href="#" class="nav-link">Категории</a>
+                <a href="#" class="nav-link">Заказы</a>
+                <a href="#" class="nav-link">Контакты</a>
+                <div class="user-info">
+                    <strong>Пользователь:</strong><br>
+                    Кирилл Рыльский<br>
+                    <small class="text-light">kirill.rylskij@gmail.com</small>
+                    <hr class="my-2">
+                    <a href="#" class="text-danger" style="display: inline-block; padding: 5px 0;" onclick="alert('Вы вышли из системы'); return false;">Выход</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9 col-lg-10 main-content mt-5 text-center">
+            <div class="page-title">
+                <h1>Каталог</h1>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="catalog-card shadow-sm">
+                        <div class="card-img-top">
+                            Thumbnail
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Товар 1</h5>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <div class="btn-group">
+                                <a href="#" class="btn-view" onclick="viewProduct('Товар 1'); return false;">View</a>
+                                <a href="#" class="btn-edit" onclick="editProduct('Товар 1'); return false;">Edit</a>
+                            </div>
+                            <div class="card-footer">
+                                9 mins
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="catalog-card shadow-sm">
+                        <div class="card-img-top">
+                            Thumbnail
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Товар 3</h5>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <div class="btn-group">
+                                <a href="#" class="btn-view" onclick="viewProduct('Товар 3'); return false;">View</a>
+                                <a href="#" class="btn-edit" onclick="editProduct('Товар 3'); return false;">Edit</a>
+                            </div>
+                            <div class="card-footer">
+                                9 mins
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <!-- Товар 2 -->
+                    <div class="catalog-card shadow-sm">
+                        <div class="card-img-top">
+                            Thumbnail
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Товар 2</h5>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <div class="btn-group">
+                                <a href="#" class="btn-view" onclick="viewProduct('Товар 2'); return false;">View</a>
+                                <a href="#" class="btn-edit" onclick="editProduct('Товар 2'); return false;">Edit</a>
+                            </div>
+                            <div class="card-footer">
+                                9 mins
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="catalog-card shadow-sm">
+                        <div class="card-img-top">
+                            Thumbnail
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Товар 4</h5>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <div class="btn-group">
+                                <a href="#" class="btn-view" onclick="viewProduct('Товар 4'); return false;">View</a>
+                                <a href="#" class="btn-edit" onclick="editProduct('Товар 4'); return false;">Edit</a>
+                            </div>
+                            <div class="card-footer">
+                                9 mins
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function viewProduct(productName) {
+        alert(`Просмотр товара: ${productName}`);
+    }
+
+    function editProduct(productName) {
+        alert(`Редактирование товара: ${productName}`);
+    }
+
+    // Переключение активного пункта меню
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            document.querySelectorAll('.sidebar .nav-link').forEach(l => {
+                l.classList.remove('active');
+            });
+            this.classList.add('active');
+        });
+    });
+</script>
+
+<script src="css/bootstrap.min.css"></script>
+</body>
+</html>
